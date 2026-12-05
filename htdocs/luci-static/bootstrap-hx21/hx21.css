@@ -1,0 +1,1651 @@
+/*!
+ * luci-theme-bootstrap-hx21 — hx21 palette + Lucide icons on top of LuCI Bootstrap
+ * Loaded after cascade.css / mobile.css. cascade.css is upstream and left untouched.
+ *
+ * Palette (from luci-theme-hx21):
+ *   sage   #6D9886  hover #5C8674  strong #2A5E4B  light #8DBAA7
+ *   beige  #D9CAB3  tan   #AF946A
+ *   ink    #212121  ink-2 #3C3C3C  muted  #6A6A6A
+ *   bg     #F6F6F6  panel #FFFFFF  line   #DCDCDC  hover #EFEFEF
+ * Icons: Lucide (ISC) — https://lucide.dev
+ */
+
+/* Montserrat (variable, latin + latin-ext → Türkçe karakterler dahil) */
+@font-face {
+	font-family: "Montserrat Variable";
+	font-style: normal;
+	font-display: swap;
+	font-weight: 100 900;
+	src: url(montserrat-latin-ext-wght-normal.woff2) format("woff2-variations");
+	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+	font-family: "Montserrat Variable";
+	font-style: normal;
+	font-display: swap;
+	font-weight: 100 900;
+	src: url(montserrat-latin-wght-normal.woff2) format("woff2-variations");
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ------------------------------------------------------------------ */
+/* Tokens                                                              */
+/* ------------------------------------------------------------------ */
+
+:root,
+:root[data-darkmode] {
+	--hx-sage: #6D9886;
+	--hx-sage-rgb: 109, 152, 134;
+	--hx-sage-hover: #5C8674;
+	--hx-sage-strong: #2A5E4B;
+	--hx-sage-light: #8DBAA7;
+	/* Dolgu: kırık beyaz yazıyla WCAG AA (#F6F6F6 üzerinde 4.97:1 / hover 5.85:1) */
+	--hx-sage-fill: #497362;
+	--hx-sage-fill-hover: #3E6857;
+	--hx-on-sage: #F6F6F6;
+	--hx-sage-tint: rgba(109, 152, 134, .12);
+	--hx-beige: #D9CAB3;
+	--hx-beige-tint: #F3EEE6;
+	--hx-tan: #AF946A;
+	--hx-warn-fg: #261800;
+	--hx-warn-soft-fg: #634F2E;
+	--hx-ink: #212121;
+	--hx-ink-2: #3C3C3C;
+	--hx-muted: #6A6A6A;
+	--hx-bg: #F6F6F6;
+	--hx-panel: #FFFFFF;
+	--hx-line: #DCDCDC;
+	--hx-line-soft: #E8E8E8;
+	--hx-hover: #EFEFEF;
+	--hx-radius: 10px;
+	--hx-radius-sm: 7px;
+	--hx-shadow: 0 1px 2px rgba(33, 33, 33, .04), 0 1px 3px rgba(33, 33, 33, .06);
+	--hx-shadow-lg: 0 12px 32px -8px rgba(33, 33, 33, .18), 0 4px 10px -4px rgba(33, 33, 33, .08);
+
+	/* Bootstrap variables → hx21 */
+	--background-color-delta-l-sign: -1;
+	--background-color-h: 0;
+	--background-color-s: 0%;
+	--background-color-l: 100%;
+	--background-color-low-hsl: 0, 0%, 96.47%;
+	--background-color-low: var(--hx-bg);
+
+	--text-color-highest-hsl: 0, 0%, 12.94%;
+	--text-color-highest: var(--hx-ink);
+	--text-color-high-hsl: 0, 0%, 12.94%;
+	--text-color-high: var(--hx-ink);
+	--text-color-medium-hsl: 0, 0%, 41.57%;
+	--text-color-medium: var(--hx-muted);
+	--text-color-low-hsl: 0, 0%, 66%;
+	--text-color-low: #A8A8A8;
+
+	--border-color-high: #CFCFCF;
+	--border-color-medium: var(--hx-line);
+	--border-color-low: var(--hx-line-soft);
+
+	--primary-color-high: var(--hx-sage-strong);
+	--primary-color-medium: var(--hx-sage);
+	--primary-color-low: var(--hx-sage-hover);
+	--on-primary-color: var(--hx-on-sage);
+
+	--success-color-high-rgb: var(--hx-sage-rgb);
+	--success-color-high: var(--hx-sage);
+	--success-color-medium: var(--hx-sage-hover);
+	--success-color-low: var(--hx-sage-strong);
+	--on-success-color: var(--hx-on-sage);
+
+	/* hx21: yıkıcı/hata = mürekkep */
+	--error-color-high-rgb: 33, 33, 33;
+	--error-color-high: var(--hx-ink);
+	--error-color-medium: var(--hx-ink-2);
+	--error-color-low: var(--hx-ink);
+	--on-error-color: var(--hx-bg);
+
+	--warn-color-high: var(--hx-beige);
+	--warn-color-medium: #E2D6C4;
+	--warn-color-low: #EBE3D6;
+	--on-warn-color: var(--hx-warn-fg);
+
+	--disabled-opacity: .55;
+
+	--font-sans: "Montserrat Variable", Montserrat, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+	--font-mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+	color-scheme: light;
+	accent-color: var(--hx-sage);
+}
+
+/* ------------------------------------------------------------------ */
+/* Lucide icon primitive                                               */
+/* <span class="lc" style="--lc:url(.../icons/name.svg)"></span>        */
+/* ------------------------------------------------------------------ */
+
+.lc {
+	display: inline-block;
+	flex: none;
+	width: 1.15em;
+	height: 1.15em;
+	vertical-align: -.2em;
+	background-color: currentColor;
+	-webkit-mask: var(--lc) center / contain no-repeat;
+	mask: var(--lc) center / contain no-repeat;
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+
+html {
+	background: var(--hx-bg);
+}
+
+body {
+	background-color: var(--hx-bg);
+	color: var(--hx-ink);
+	font-size: 13.5px;
+	line-height: 1.5;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+label, input, button, select, textarea {
+	font-family: var(--font-sans);
+}
+
+::selection {
+	background: rgba(var(--hx-sage-rgb), .28);
+	color: var(--hx-ink);
+}
+
+a {
+	color: var(--hx-sage-strong);
+	font-weight: 500;
+}
+
+a:hover, a:active {
+	color: var(--hx-sage-fill-hover);   /* #3E6857 — beyazda 6.3:1 (#5C8674 4.1'de kalıyordu) */
+}
+
+h2 {
+	color: var(--hx-ink);
+	font-weight: 700;
+	letter-spacing: -.01em;
+}
+
+h3, legend {
+	color: var(--hx-ink);
+	font-weight: 600;
+}
+
+h4, h5 {
+	color: var(--hx-ink);
+	font-weight: 600;
+}
+
+.cbi-map-descr,
+.cbi-section-descr,
+.cbi-value-description,
+.cbi-tab-descr {
+	color: var(--hx-muted);
+}
+
+code, pre, textarea, #syslog, .cbi-input-textarea {
+	font-family: var(--font-mono);
+}
+
+hr {
+	border-top: 1px solid var(--hx-line);
+}
+
+/* ------------------------------------------------------------------ */
+/* Header + top menu                                                   */
+/* ------------------------------------------------------------------ */
+
+header {
+	background: rgba(255, 255, 255, .92);
+	-webkit-backdrop-filter: saturate(1.4) blur(8px);
+	backdrop-filter: saturate(1.4) blur(8px);
+	border-bottom: 1px solid var(--hx-line);
+	box-shadow: 0 1px 0 rgba(33, 33, 33, .02);
+	color: var(--hx-ink-2);
+	margin: -5px -5px 20px -5px;
+	min-height: 56px;
+	align-items: center;
+}
+
+header a {
+	color: var(--hx-ink-2);
+	text-shadow: none;
+}
+
+header .brand {
+	display: inline-flex;
+	align-items: center;
+	gap: .55em;
+	margin-left: 0;
+	padding: 0 22px 0 16px;
+	color: var(--hx-ink);
+	font-size: 17px;
+	font-weight: 700;
+	letter-spacing: -.01em;
+	line-height: 56px;
+}
+
+header .brand .lc {
+	width: 30px;
+	height: 30px;
+	padding: 0;
+	border-radius: 8px;
+	background-color: var(--hx-sage-fill);
+	-webkit-mask: none;
+	mask: none;
+	position: relative;
+}
+
+header .brand .lc::after {
+	content: "";
+	position: absolute;
+	inset: 6px;
+	background: var(--hx-on-sage);
+	mask: var(--lc) center / contain no-repeat;
+	-webkit-mask: var(--lc) center / contain no-repeat;
+}
+
+header .brand:hover,
+header ul .active > a {
+	background: none;
+	color: var(--hx-ink);
+	text-decoration: none;
+}
+
+.nav {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 2px;
+	float: none;
+	margin: 0 10px 0 0;
+}
+
+.nav > li {
+	float: none;
+}
+
+.nav a {
+	display: flex;
+	align-items: center;
+	gap: .5em;
+	padding: 8px 12px;
+	border-radius: var(--hx-radius-sm);
+	line-height: 20px;
+	font-weight: 500;
+	color: var(--hx-ink-2);
+	transition: background-color .15s, color .15s;
+}
+
+.nav > li > a .lc:not(.lc-caret) {
+	color: var(--hx-sage-hover);
+}
+
+.nav a:hover,
+.nav a.menu:hover,
+.nav > li.dropdown:hover > a {
+	background: var(--hx-hover);
+	color: var(--hx-ink);
+	text-decoration: none;
+}
+
+.nav > li.active > a,
+.nav > li.active > a:hover {
+	background: var(--hx-sage-tint);
+	color: var(--hx-sage-strong);
+	font-weight: 600;
+	box-shadow: inset 0 -2px 0 var(--hx-sage);
+}
+
+.nav > li.active > a .lc:not(.lc-caret) {
+	color: var(--hx-sage-strong);
+}
+
+/* Lucide caret replaces bootstrap's CSS triangle */
+a.menu:after {
+	display: none;
+}
+
+.lc-caret {
+	width: .95em;
+	height: .95em;
+	opacity: .55;
+	margin-left: -.15em;
+	transition: transform .15s;
+}
+
+.dropdown:hover > a .lc-caret {
+	transform: rotate(180deg);
+}
+
+/* Dropdown panels */
+.dropdown-menu,
+.nav .dropdown-menu {
+	top: calc(100% + 2px);
+	padding: 6px;
+	min-width: 220px;
+	background: var(--hx-panel);
+	border: 1px solid var(--hx-line);
+	border-radius: var(--hx-radius);
+	box-shadow: var(--hx-shadow-lg);
+}
+
+/* invisible bridge so the menu doesn't close while moving the pointer */
+.dropdown:hover > .dropdown-menu::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: -8px;
+	height: 8px;
+}
+
+.dropdown-menu a,
+.nav .dropdown-menu li a {
+	display: flex;
+	align-items: center;
+	gap: .6em;
+	padding: 7px 10px;
+	border-radius: var(--hx-radius-sm);
+	color: var(--hx-ink-2);
+	font-weight: 500;
+	text-shadow: none;
+	line-height: 18px;
+}
+
+.nav .dropdown-menu li a .lc {
+	color: var(--hx-muted);
+}
+
+.dropdown-menu a:hover,
+.nav .dropdown-menu li a:hover {
+	background: var(--hx-hover);
+	background-image: none;
+	box-shadow: none;
+	color: var(--hx-ink);
+}
+
+.nav .dropdown-menu li a:hover .lc {
+	color: var(--hx-sage-hover);
+}
+
+.nav .dropdown-menu .active a,
+.nav .dropdown-menu li.active a:hover {
+	background: var(--hx-beige);
+	color: var(--hx-ink);
+	font-weight: 600;
+}
+
+.nav .dropdown-menu .active a .lc {
+	color: var(--hx-ink);
+}
+
+/* Logout lives at the far right edge of the top menu */
+.nav > li[data-name="logout"] > a .lc {
+	color: var(--hx-muted);
+}
+
+.nav > li[data-name="logout"] > a:hover {
+	background: var(--hx-ink);
+	color: var(--hx-bg);
+}
+
+.nav > li[data-name="logout"] > a:hover .lc {
+	color: var(--hx-bg);
+}
+
+/* Indicators (unsaved changes, etc.) */
+header .pull-right {
+	display: flex;
+	gap: 6px;
+	margin-right: 16px;
+}
+
+.label,
+header [data-indicator] {
+	display: inline-flex;
+	align-items: center;
+	gap: .35em;
+	padding: 4px 10px;
+	margin: 0;
+	font-size: 11.5px;
+	font-weight: 600;
+	letter-spacing: .01em;
+	text-transform: none;
+	color: var(--hx-ink-2);
+	background: var(--hx-hover);
+	border: 1px solid var(--hx-line);
+	border-radius: 999px;
+}
+
+header [data-indicator][data-style="active"],
+.label.notice {
+	background: var(--hx-beige);
+	border-color: #CDBB9F;
+	color: var(--hx-warn-fg);
+}
+
+header [data-indicator][data-style="active"]::before {
+	content: "";
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: var(--hx-sage-strong);
+	box-shadow: 0 0 0 3px rgba(var(--hx-sage-rgb), .25);
+}
+
+.label.important {
+	background: var(--hx-sage-fill);
+	border-color: var(--hx-sage-fill);
+	color: var(--hx-on-sage);
+}
+
+.label.success {
+	background: var(--hx-sage-tint);
+	border-color: rgba(var(--hx-sage-rgb), .4);
+	color: var(--hx-sage-strong);
+}
+
+.label.warning {
+	background: var(--hx-beige);
+	border-color: #CDBB9F;
+	color: var(--hx-warn-fg);
+}
+
+a.label:link,
+a.label:visited {
+	color: var(--hx-ink-2);
+}
+
+/* ------------------------------------------------------------------ */
+/* Tabs                                                                */
+/* ------------------------------------------------------------------ */
+
+.tabs, .cbi-tabmenu {
+	--tab-active-text-color: var(--hx-sage-strong);
+
+	gap: 2px;
+	margin: 0 0 20px;
+	padding: 0;
+	background: none;
+	border-bottom: 1px solid var(--hx-line);
+}
+
+.tabs > li, .cbi-tabmenu > li,
+.tabs > li:not(.active), .cbi-tabmenu > .cbi-tab-disabled,
+.tabs > li:not(.active):hover, .cbi-tabmenu > .cbi-tab-disabled:hover {
+	height: auto;
+	margin: 0 0 -1px 0;
+	background: none;
+	border: none;
+	border-radius: 0;
+	color: var(--hx-muted);
+}
+
+.tabs > li > a, .cbi-tabmenu > li > a {
+	padding: 9px 14px;
+	line-height: 20px;
+	border-radius: var(--hx-radius-sm) var(--hx-radius-sm) 0 0;
+	border-bottom: 2px solid transparent;
+	font-weight: 500;
+	transition: color .15s, background-color .15s, border-color .15s;
+}
+
+.tabs > li:not(.active):hover > a,
+.cbi-tabmenu > .cbi-tab-disabled:hover > a {
+	color: var(--hx-ink);
+	background: var(--hx-hover);
+	text-decoration: none;
+}
+
+.tabs > li.active, .cbi-tabmenu > .cbi-tab {
+	color: var(--hx-ink);
+}
+
+.tabs > li.active > a, .cbi-tabmenu > .cbi-tab > a {
+	color: var(--hx-ink);
+	font-weight: 600;
+	border-bottom-color: var(--hx-sage);
+}
+
+.cbi-tab-disabled[data-errors]::after {
+	background: var(--hx-ink);
+	color: var(--hx-bg);
+	padding: 3px 5px 2px;
+	font-weight: 600;
+	font-size: 11px;
+}
+
+.cbi-tabmenu.map > li {
+	font-size: 15px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Sections → cards                                                    */
+/* ------------------------------------------------------------------ */
+
+#maincontent .cbi-section,
+#maincontent .cbi-map > fieldset {
+	background: var(--hx-panel);
+	border: 1px solid var(--hx-line);
+	border-radius: var(--hx-radius);
+	box-shadow: var(--hx-shadow);
+	padding: 18px 20px 6px;
+	margin-bottom: 20px;
+}
+
+#maincontent .cbi-section .cbi-section,
+#maincontent .cbi-value > .cbi-section,
+#maincontent .cbi-section-node .cbi-section,
+.modal .cbi-section {
+	background: none;
+	border: none;
+	box-shadow: none;
+	padding: 0;
+	border-radius: 0;
+}
+
+#maincontent .cbi-section > h3,
+#maincontent .cbi-section > legend,
+#maincontent .cbi-section > .cbi-title-section > h3 {
+	display: flex;
+	align-items: center;
+	gap: .5em;
+	margin-bottom: 14px;
+	font-size: 15px;
+}
+
+#maincontent .cbi-section > h3::before,
+#maincontent .cbi-section > legend::before {
+	content: "";
+	width: 4px;
+	height: 1.05em;
+	border-radius: 2px;
+	background: var(--hx-sage);
+}
+
+.cbi-value label.cbi-value-title {
+	color: var(--hx-ink-2);
+	font-weight: 500;
+}
+
+/* ------------------------------------------------------------------ */
+/* Tables                                                              */
+/* ------------------------------------------------------------------ */
+
+.table .th {
+	color: var(--hx-muted);
+	font-weight: 600;
+	font-size: 12px;
+	letter-spacing: .02em;
+}
+
+.table .td, .table .th {
+	border-top-color: var(--hx-line-soft);
+}
+
+.table .tr:first-child .th {
+	border-bottom: 1px solid var(--hx-line);
+}
+
+.cbi-section-table .tr:hover .td,
+.cbi-section-table .tr:hover .th,
+.cbi-section-table .tr:hover::before {
+	background-color: #FAFAFA;
+}
+
+.cbi-rowstyle-2,
+.table .tr.cbi-rowstyle-2 .td {
+	background-color: #FBFBFB;
+}
+
+/* ------------------------------------------------------------------ */
+/* Form controls                                                       */
+/* ------------------------------------------------------------------ */
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="file"]),
+select,
+textarea,
+.cbi-dropdown:not(.btn):not(.cbi-button),
+.cbi-dynlist > .item,
+.cbi-select {
+	border-color: var(--hx-line);
+	border-radius: var(--hx-radius-sm);
+	background-color: var(--hx-panel);
+	color: var(--hx-ink);
+}
+
+select[multiple] {
+	background-color: var(--hx-panel);
+}
+
+input::placeholder, textarea::placeholder {
+	color: #757575;
+}
+
+.item:hover::after,
+.btn:hover, .btn:focus,
+.cbi-button:hover, .cbi-button:focus,
+.cbi-select.focus,
+.cbi-dropdown:focus, .cbi-dropdown[open],
+.cbi-dynlist > .item:focus,
+input[type="checkbox"]:focus::before,
+input[type="radio"]:focus::before,
+input:focus, button:hover, textarea:focus, select:focus {
+	--focus-color-rgb: var(--hx-sage-rgb);
+
+	border-color: var(--hx-sage) !important;
+	box-shadow: 0 0 0 3px rgba(var(--hx-sage-rgb), .22);
+}
+
+.cbi-input-invalid,
+.cbi-input-invalid.cbi-dropdown:not(.btn):not(.cbi-button),
+.cbi-input-invalid.cbi-dropdown:not([open]) > ul > li,
+.cbi-value-error input {
+	color: var(--hx-ink);
+	border-color: var(--hx-ink) !important;
+	background-color: var(--hx-beige-tint) !important;
+}
+
+.cbi-input-invalid:focus,
+.cbi-select.cbi-input-invalid {
+	--focus-color-rgb: 175, 148, 106;
+	box-shadow: 0 0 0 3px rgba(175, 148, 106, .3);
+}
+
+.cbi-dropdown[open] > ul.dropdown {
+	background: var(--hx-panel);
+	border: 1px solid var(--hx-line);
+	border-radius: var(--hx-radius-sm);
+	box-shadow: var(--hx-shadow-lg);
+}
+
+.cbi-dropdown > ul > li[display]:not([placeholder]) {
+	background: transparent;
+	color: var(--hx-ink);
+}
+
+/* Açık liste: hover/odak gri, seçili bej — açık zeminlerde yazı hep mürekkep */
+.cbi-dropdown[open] > ul.dropdown > li {
+	color: var(--hx-ink);
+	border-radius: 5px;
+}
+
+.cbi-dropdown[open] > ul.dropdown > li.focus,
+.cbi-dropdown[open] > ul.dropdown > li:hover {
+	background: var(--hx-hover);
+	color: var(--hx-ink);
+}
+
+.cbi-dropdown[open] > ul.dropdown > li[selected] {
+	background: var(--hx-beige);
+	color: var(--hx-ink);
+}
+
+.cbi-dropdown[open] > ul.dropdown > li[selected].focus,
+.cbi-dropdown[open] > ul.dropdown > li[selected]:hover {
+	background: #CDBB9F;
+	color: var(--hx-ink);
+}
+
+.cbi-select select option:hover,
+.cbi-select select option:checked {
+	background: var(--hx-hover);
+	color: var(--hx-ink);
+}
+
+/* Genel Bakış "Gizle/Göster": opaklık yerine soluk renk (opaklık yazıyı 3:1'e düşürüyordu) */
+body[data-page='admin-status-overview'] .cbi-title .label.notice {
+	opacity: 1;
+	color: var(--hx-muted);
+	background: var(--hx-panel);
+	border-color: var(--hx-line);
+}
+
+body[data-page='admin-status-overview'] .cbi-title .label.notice:hover,
+body[data-page='admin-status-overview'] .cbi-title .label:hover {
+	color: var(--hx-ink);
+	background: var(--hx-hover);
+}
+
+.cbi-filebrowser > ul > li:hover {
+	background: var(--hx-hover);
+	color: var(--hx-ink);
+}
+
+/* checkbox / radio */
+input[type="checkbox"],
+input[type="radio"] {
+	--bd-color: #BDBDBD;
+	--fg-color: var(--hx-ink);
+	width: 16px;
+	height: 16px;
+}
+
+input[type="checkbox"]::before,
+input[type="radio"]::before {
+	width: 16px;
+	height: 16px;
+	background: var(--hx-panel);
+	border-radius: 4px;
+	transition: background-color .15s, border-color .15s;
+}
+
+input[type="radio"]::before {
+	border-radius: 50%;
+}
+
+input[type="checkbox"]:checked::before,
+input[type="radio"]:checked::before {
+	background: var(--hx-sage-fill);
+	border-color: var(--hx-sage-fill);
+}
+
+input[type="checkbox"]::after,
+input[type="radio"]::after {
+	top: 3px;
+	left: 3px;
+}
+
+input[type="checkbox"]:checked::after {
+	--checkmark-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+	background: var(--hx-on-sage);
+}
+
+input[type="radio"]:checked::after {
+	background: var(--hx-on-sage);
+}
+
+/* progress bars */
+.cbi-progressbar {
+	height: 8px;
+	border: none;
+	border-radius: 999px;
+	background: var(--hx-hover);
+	box-shadow: inset 0 0 0 1px rgba(33, 33, 33, .05);
+}
+
+.cbi-progressbar > div {
+	background: linear-gradient(90deg, var(--hx-sage), var(--hx-sage-fill));
+	border-radius: 999px;
+}
+
+.cbi-progressbar::before {
+	color: var(--hx-ink-2);
+	font-weight: 500;
+}
+
+/* ------------------------------------------------------------------ */
+/* Buttons                                                             */
+/* ------------------------------------------------------------------ */
+
+.item::after,
+.btn,
+.cbi-button {
+	--default-btn-background: var(--hx-panel);
+	--on-color: var(--hx-ink);
+
+	background: var(--default-btn-background);
+	padding: 0 14px;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 2.35em;
+	border: 1px solid var(--hx-line);
+	border-radius: var(--hx-radius-sm);
+	box-shadow: 0 1px 2px rgba(33, 33, 33, .05);
+	transition: background-color .15s, border-color .15s, box-shadow .15s, color .15s;
+}
+
+.btn:hover,
+.cbi-button:hover {
+	--default-btn-background: var(--hx-hover);
+	background: var(--default-btn-background);
+}
+
+/* outline variants */
+.cbi-button-positive,
+.cbi-button-fieldadd,
+.cbi-button-add,
+.cbi-button-save,
+.btn.primary,
+.cbi-button-action,
+.cbi-button-apply,
+.cbi-button-reload,
+.cbi-button-edit {
+	--on-color: var(--hx-sage-strong);
+	border-color: rgba(var(--hx-sage-rgb), .65);
+}
+
+.cbi-button-negative,
+.cbi-section-remove .cbi-button,
+.cbi-button-reset,
+.cbi-button-remove {
+	--on-color: var(--hx-ink);
+	border-color: #9E9E9E;
+}
+
+.cbi-button-neutral,
+.cbi-button-download,
+.cbi-button-find,
+.cbi-button-link,
+.cbi-button-up,
+.cbi-button-down {
+	color: var(--hx-ink-2);
+}
+
+/* filled variants */
+.btn.primary,
+.cbi-button-action.important,
+.cbi-page-actions .cbi-button-apply,
+.cbi-section-actions .cbi-button-edit,
+.cbi-button-positive.important,
+.cbi-page-actions .cbi-button-save {
+	--on-color: var(--hx-on-sage);
+	background: var(--hx-sage-fill);
+	border-color: var(--hx-sage-fill);
+	color: var(--hx-on-sage);
+}
+
+.btn.primary:hover,
+.cbi-button-action.important:hover,
+.cbi-page-actions .cbi-button-apply:hover,
+.cbi-section-actions .cbi-button-edit:hover,
+.cbi-button-positive.important:hover,
+.cbi-page-actions .cbi-button-save:hover {
+	background: var(--hx-sage-fill-hover);
+	border-color: var(--hx-sage-fill-hover) !important;
+	color: var(--hx-on-sage);
+}
+
+/* "Save & Apply" + "Save" side by side: Save stays outlined */
+.cbi-page-actions .cbi-button-apply + .cbi-button-save,
+.cbi-page-actions .cbi-button-negative + .cbi-button-save {
+	--on-color: var(--hx-sage-strong);
+	background: var(--hx-panel);
+	border-color: rgba(var(--hx-sage-rgb), .65);
+	color: var(--hx-sage-strong);
+}
+
+.cbi-button-negative.important,
+.btn.danger, .btn.error {
+	--on-color: var(--hx-bg);
+	background: var(--hx-ink);
+	border-color: var(--hx-ink);
+	color: var(--hx-bg);
+}
+
+.cbi-button-negative.important:hover {
+	background: var(--hx-ink-2);
+	border-color: var(--hx-ink-2) !important;
+}
+
+.cbi-button[disabled],
+.btn[disabled] {
+	box-shadow: none;
+}
+
+/* Lucide icons on standard button kinds (only real <button>/<a>, not inputs or dropdowns) */
+:is(button, a).cbi-button:not(.cbi-dropdown)::before,
+:is(button, a).btn:not(.cbi-dropdown)::before {
+	display: inline-block;
+	width: 1.1em;
+	height: 1.1em;
+	margin: 0 .45em 0 -.1em;
+	vertical-align: -.22em;
+	background: currentColor;
+	-webkit-mask: var(--btn-icon) center / contain no-repeat;
+	mask: var(--btn-icon) center / contain no-repeat;
+}
+
+/* Bağlama göre: anlamı her yerde aynı olanlar her yerde, belirsiz olanlar yalnız kendi yerinde */
+:is(button, a).cbi-button-save:not(.cbi-dropdown)::before                                     { content: ""; --btn-icon: url(icons/save.svg); }
+.cbi-page-actions :is(button, a).cbi-button-apply:not(.cbi-dropdown)::before                  { content: ""; --btn-icon: url(icons/check.svg); }
+.cbi-page-actions :is(button, a).cbi-button-reset:not(.cbi-dropdown)::before                  { content: ""; --btn-icon: url(icons/rotate-ccw.svg); }
+:is(button, a):is(.cbi-button-add, .cbi-button-fieldadd):not(.cbi-dropdown)::before           { content: ""; --btn-icon: url(icons/plus.svg); }
+:is(button, a).cbi-button-remove:not(.cbi-dropdown)::before,
+.cbi-section-remove :is(button, a).cbi-button:not(.cbi-dropdown)::before                      { content: ""; --btn-icon: url(icons/trash-2.svg); }
+.cbi-section-actions :is(button, a).cbi-button-edit:not(.cbi-dropdown)::before                 { content: ""; --btn-icon: url(icons/pencil.svg); }
+:is(button, a).cbi-button-reload:not(.cbi-dropdown)::before                                   { content: ""; --btn-icon: url(icons/refresh-cw.svg); }
+:is(button, a).cbi-button-download:not(.cbi-dropdown)::before                                 { content: ""; --btn-icon: url(icons/download.svg); }
+:is(button, a).cbi-button-find:not(.cbi-dropdown)::before                                     { content: ""; --btn-icon: url(icons/search.svg); }
+:is(button, a).cbi-button-link:not(.cbi-dropdown)::before                                     { content: ""; --btn-icon: url(icons/external-link.svg); }
+:is(button, a).cbi-button-up:not(.cbi-dropdown)::before                                       { content: ""; --btn-icon: url(icons/arrow-up.svg); }
+:is(button, a).cbi-button-down:not(.cbi-dropdown)::before                                     { content: ""; --btn-icon: url(icons/arrow-down.svg); }
+
+/* İkon yazının yanında kalsın (dar sütunlarda alta kaymasın) */
+button.cbi-button:not(.cbi-dropdown),
+button.btn:not(.cbi-dropdown),
+a.cbi-button,
+a.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	white-space: nowrap;
+}
+
+/* Çalışırken buton ikonu yerine LuCI'nin dönen göstergesi */
+:is(button, a):is(.cbi-button, .btn).spinning::before {
+	content: " ";
+	position: absolute;
+	top: calc(50% - 9px);
+	left: 8px;
+	width: 18px;
+	height: 18px;
+	margin: 0;
+	-webkit-mask: var(--spinner-icon) center / cover no-repeat;
+	mask: var(--spinner-icon) center / cover no-repeat;
+}
+
+.spinning::before {
+	background: var(--on-color, var(--hx-sage-strong));
+}
+
+/* ------------------------------------------------------------------ */
+/* Açılır menülü butonlar (ComboButton): "Kaydet & Uygula" ve değişiklik  */
+/* penceresindeki "Kaydet & Uygula / İşaretlenmemiş uygula".              */
+/* Kapalıyken içteki <li> yazısı butonun rengini almalı: koyu zeminde     */
+/* kırık beyaz. (Açık liste kuralı yazıyı mürekkebe zorluyordu → 3.4:1)   */
+/* ------------------------------------------------------------------ */
+
+.cbi-dropdown:is(.cbi-button, .btn):not([open]) > ul > li,
+.cbi-dropdown:is(.cbi-button, .btn):not([open]) > ul > li[display] {
+	color: inherit;
+	background: transparent;
+}
+
+.cbi-page-actions .cbi-dropdown.cbi-button-apply,
+.cbi-dropdown.cbi-button-positive.important,
+.cbi-dropdown.cbi-button-action.important {
+	--on-color: var(--hx-on-sage);
+	background: var(--hx-sage-fill);
+	border-color: var(--hx-sage-fill);
+	color: var(--hx-on-sage);
+}
+
+.cbi-page-actions .cbi-dropdown.cbi-button-apply:hover,
+.cbi-dropdown.cbi-button-positive.important:hover,
+.cbi-dropdown.cbi-button-action.important:hover {
+	background: var(--hx-sage-fill-hover);
+	border-color: var(--hx-sage-fill-hover) !important;
+	color: var(--hx-on-sage);
+}
+
+.cbi-dropdown.cbi-button-negative.important {
+	--on-color: var(--hx-bg);
+	background: var(--hx-ink);
+	border-color: var(--hx-ink);
+	color: var(--hx-bg);
+}
+
+.cbi-dropdown:is(.cbi-button, .btn) > .open {
+	color: inherit;
+	border-left-color: rgba(246, 246, 246, .35);
+}
+
+/* ------------------------------------------------------------------ */
+/* Devre dışı / etkin olmayan durumlar: opaklık yerine soluk renk       */
+/* (opaklık yazıyı ~2.5–3:1'e düşürüyordu)                              */
+/*   devre dışı buton : #6A6A6A yazı, #F6F6F6 zemin → 4.9:1             */
+/*   yapılandırılmamış aygıt / eskimiş tarama : #6A6A6A → 5.4:1         */
+/* ------------------------------------------------------------------ */
+
+button[disabled],
+input[type="button"][disabled],
+input[type="submit"][disabled],
+input[type="reset"][disabled],
+.cbi-button[disabled],
+.btn[disabled],
+.cbi-button[disabled]:hover,
+.btn[disabled]:hover,
+.cbi-dropdown:is(.cbi-button, .btn)[disabled] {
+	opacity: 1 !important;
+	background: var(--hx-bg) !important;
+	border-color: #E2E2E2 !important;
+	color: var(--hx-muted) !important;
+	box-shadow: none !important;
+	cursor: not-allowed;
+}
+
+/* Ağ → Aygıtlar: yapılandırılmamış aygıt rozeti (LuCI satır içi opacity:.5 verir) */
+.ifacebadge img[style*="opacity"] {
+	opacity: 1 !important;
+	filter: grayscale(1);
+}
+
+.ifacebadge > span[style*="opacity"] {
+	opacity: 1 !important;
+	color: var(--hx-muted);
+}
+
+/* Kablosuz tarama / kanal analizi: eskimiş (stale) sonuç satırları */
+.td > span[style="opacity:0.5"],
+.td span[style="opacity:0.5"] {
+	opacity: 1 !important;
+	color: var(--hx-muted);
+	font-style: italic;
+}
+
+/* ------------------------------------------------------------------ */
+/* Alerts / notifications                                              */
+/* ------------------------------------------------------------------ */
+
+.alert-message:not(.modal) {
+	--alert-icon: url(icons/triangle-alert.svg);
+	--alert-icon-color: var(--hx-warn-soft-fg);
+
+	padding: 12px 14px 8px 44px;
+	margin-bottom: 14px;
+	color: var(--hx-warn-fg);
+	background: var(--hx-beige-tint);
+	border: 1px solid var(--hx-beige);
+	border-left: 4px solid var(--hx-tan);
+	border-radius: var(--hx-radius);
+	box-shadow: none;
+	text-shadow: none;
+}
+
+.alert-message:not(.modal)::before {
+	content: "";
+	position: absolute;
+	left: 14px;
+	top: 13px;
+	width: 18px;
+	height: 18px;
+	background: var(--alert-icon-color);
+	-webkit-mask: var(--alert-icon) center / contain no-repeat;
+	mask: var(--alert-icon) center / contain no-repeat;
+}
+
+.alert-message h4 {
+	color: inherit;
+	margin-bottom: 4px;
+}
+
+.alert-message.success:not(.modal),
+.alert-message.info:not(.modal),
+.alert-message.notice:not(.modal) {
+	--alert-icon: url(icons/info.svg);
+	--alert-icon-color: var(--hx-sage-strong);
+
+	color: var(--hx-ink);
+	background: #EEF4F1;
+	border-color: rgba(var(--hx-sage-rgb), .35);
+	border-left-color: var(--hx-sage);
+}
+
+.alert-message.success:not(.modal) {
+	--alert-icon: url(icons/circle-check.svg);
+}
+
+.alert-message.danger:not(.modal),
+.alert-message.error:not(.modal) {
+	--alert-icon: url(icons/circle-alert.svg);
+	--alert-icon-color: var(--hx-ink);
+
+	color: var(--hx-ink);
+	background: var(--hx-hover);
+	border-color: #CFCFCF;
+	border-left-color: var(--hx-ink);
+}
+
+.cbi-section-error {
+	border: 1px solid var(--hx-ink);
+	border-left-width: 4px;
+	border-radius: var(--hx-radius-sm);
+	background-color: var(--hx-beige-tint);
+}
+
+.cbi-section-error ul li {
+	color: var(--hx-ink);
+}
+
+.close {
+	color: var(--hx-ink);
+	text-shadow: none;
+}
+
+.close:hover {
+	color: var(--hx-ink);
+}
+
+/* ------------------------------------------------------------------ */
+/* İpuçları — zemin/yazı eşleşmesi:                                    */
+/*   düz metin ipucu  : mürekkep zemin + kırık beyaz yazı (14.9:1)     */
+/*   zengin ipucu     : beyaz kart + mürekkep yazı (16.1:1)            */
+/*   bölge ipucu      : bölge tonu + mürekkep yazı (≥10:1)             */
+/* ------------------------------------------------------------------ */
+.cbi-tooltip {
+	background: var(--hx-ink);
+	color: var(--hx-bg);
+	border-radius: var(--hx-radius-sm);
+	box-shadow: var(--hx-shadow-lg);
+	border: none;
+	padding: 5px 9px;
+	font-size: 12.5px;
+	line-height: 1.45;
+}
+
+/* İçinde rozet/ikon olan ipuçları (Ağ → Arayüzler cihaz ipucu, port "Part of networks") */
+.cbi-tooltip.ifacebadge,
+.ifacebox .cbi-tooltip {
+	background: var(--hx-panel) !important;
+	color: var(--hx-ink) !important;
+	border: 1px solid var(--hx-line) !important;
+	border-radius: var(--hx-radius);
+	box-shadow: var(--hx-shadow-lg);
+	padding: 10px 12px;
+	font-size: 12.5px;
+	line-height: 1.55;
+}
+
+.cbi-tooltip.ifacebadge {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+}
+
+.cbi-tooltip.ifacebadge strong,
+.ifacebox .cbi-tooltip strong {
+	color: var(--hx-ink);
+}
+
+.ifacebox .cbi-tooltip .ifacebadge {
+	background: var(--hx-bg);
+	color: var(--hx-ink);
+}
+
+/* Bölge rozeti ipucu: zemin bölge tonunu miras alır → yazı mürekkep */
+.zonebadge .cbi-tooltip {
+	color: var(--hx-ink);
+	box-shadow: var(--hx-shadow-lg);
+	border-radius: var(--hx-radius-sm);
+}
+
+.ifacebadge,
+.zonebadge {
+	color: var(--hx-ink);
+}
+
+/* Renkli ipucu ve buton varyantları (bootstrap gradyanları palette AA'yı geçmiyordu) */
+.cbi-tooltip.error,
+.cbi-tooltip.danger {
+	background: var(--hx-ink);
+	color: var(--hx-bg);
+}
+
+.cbi-tooltip.success,
+.cbi-tooltip.info,
+.btn.success,
+.btn.info {
+	background: var(--hx-sage-fill);
+	border-color: var(--hx-sage-fill);
+	color: var(--hx-on-sage);
+	--on-color: var(--hx-on-sage);
+}
+
+.btn.success:hover,
+.btn.info:hover {
+	background: var(--hx-sage-fill-hover);
+	border-color: var(--hx-sage-fill-hover) !important;
+	color: var(--hx-on-sage);
+}
+
+.cbi-tooltip.notice {
+	background: var(--hx-hover);
+	color: var(--hx-ink);
+}
+
+/* ------------------------------------------------------------------ */
+/* Modals                                                              */
+/* ------------------------------------------------------------------ */
+
+#modal_overlay {
+	background: rgba(33, 33, 33, .38);
+	-webkit-backdrop-filter: blur(3px);
+	backdrop-filter: blur(3px);
+}
+
+.modal {
+	border: 1px solid var(--hx-line);
+	border-radius: 14px;
+	background: var(--hx-panel);
+	box-shadow: var(--hx-shadow-lg);
+	padding: 20px 22px 12px;
+}
+
+.modal > h4 {
+	font-size: 16px;
+	margin-bottom: 12px;
+}
+
+.modal.alert-message {
+	color: var(--hx-ink);
+	background: var(--hx-panel);
+}
+
+/* ------------------------------------------------------------------ */
+/* Login (sysauth)                                                     */
+/* ------------------------------------------------------------------ */
+
+body:has(.modal.login) {
+	background:
+		radial-gradient(1200px 600px at 15% -10%, rgba(var(--hx-sage-rgb), .18), transparent 60%),
+		radial-gradient(900px 500px at 110% 110%, rgba(217, 202, 179, .45), transparent 60%),
+		var(--hx-bg);
+}
+
+body:has(.modal.login) #modal_overlay {
+	background: transparent;
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+}
+
+.modal.login {
+	max-width: 400px;
+	margin-top: 12vh;
+	padding: 28px 28px 22px;
+	border-radius: 18px;
+}
+
+.hx21-login-brand {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 18px !important;
+}
+
+.hx21-login-mark {
+	display: grid;
+	place-items: center;
+	width: 52px;
+	height: 52px;
+	border-radius: 14px;
+	background: var(--hx-sage-fill);
+	color: var(--hx-on-sage);
+	box-shadow: 0 6px 16px -6px rgba(var(--hx-sage-rgb), .7);
+}
+
+.hx21-login-mark .lc {
+	width: 28px;
+	height: 28px;
+}
+
+.hx21-login-host {
+	font-size: 18px;
+	font-weight: 700;
+	letter-spacing: -.01em;
+}
+
+.modal.login > h4 {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: .45em;
+	color: var(--hx-muted);
+	font-size: 13px;
+	font-weight: 500;
+	margin-bottom: 18px;
+}
+
+.modal.login .cbi-section {
+	margin: 0;
+}
+
+.modal.login .cbi-value {
+	flex-direction: column;
+	align-items: stretch;
+	margin-bottom: 14px;
+}
+
+.modal.login .cbi-value label.cbi-value-title {
+	flex: none;
+	text-align: left;
+	padding: 0 0 6px;
+	font-size: 12.5px;
+	font-weight: 600;
+}
+
+.modal.login .cbi-value-field {
+	margin: 0;
+}
+
+.modal.login input[type="text"],
+.modal.login input[type="password"] {
+	width: 100%;
+	height: 40px;
+	padding: 0 12px;
+	font-size: 14px;
+}
+
+.modal.login hr {
+	display: none;
+}
+
+.modal.login button.cbi-button-positive {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: .5em;
+	width: 100%;
+	height: 42px;
+	margin-top: 6px;
+	font-size: 14px;
+}
+
+.modal.login button.cbi-button-positive::before {
+	display: none !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* Footer                                                              */
+/* ------------------------------------------------------------------ */
+
+footer {
+	border-top: 1px solid var(--hx-line);
+	color: var(--hx-muted);
+	padding-top: 16px;
+}
+
+footer a {
+	color: var(--hx-sage-strong);
+}
+
+.breadcrumb {
+	background: var(--hx-panel);
+	border: 1px solid var(--hx-line);
+	border-radius: 999px;
+	padding: 5px 14px;
+}
+
+.breadcrumb .active a {
+	color: var(--hx-ink);
+	font-weight: 600;
+}
+
+/* ------------------------------------------------------------------ */
+/* LuCI specifics with hard-coded colours in cascade.css               */
+/* ------------------------------------------------------------------ */
+
+.tr.drag-over-above,
+.tr.drag-over-below {
+	border-color: var(--hx-sage);
+}
+
+.cbi-title-ref {
+	color: var(--hx-sage-strong);
+}
+
+div.cbi-value var,
+.td.cbi-value-field var {
+	color: var(--hx-sage-strong);
+}
+
+div.cbi-value var[data-tooltip],
+.td.cbi-value-field var[data-tooltip],
+div.cbi-value var.cbi-tooltip-container,
+.td.cbi-value-field var.cbi-tooltip-container {
+	border-bottom-color: var(--hx-sage);
+}
+
+.ifacebox {
+	border-color: var(--hx-line);
+	border-radius: var(--hx-radius-sm);
+	background: var(--hx-panel);
+	box-shadow: var(--hx-shadow);
+}
+
+.ifacebox .ifacebox-head {
+	background: var(--hx-hover);
+	border-bottom-color: var(--hx-line);
+	font-weight: 600;
+}
+
+.ifacebadge {
+	border-color: var(--hx-line);
+	border-radius: 6px;
+	background: var(--hx-panel);
+}
+
+.ifacebadge-active {
+	border-color: var(--hx-sage);
+	background: var(--hx-sage-tint);
+}
+
+.zonebadge-empty {
+	border-color: #BDBDBD;
+	color: var(--hx-muted);
+}
+
+.cbi-filebrowser {
+	border-color: var(--hx-line);
+	border-radius: var(--hx-radius-sm);
+}
+
+.cbi-dynlist > .add-item > .cbi-button-add.drag-over {
+	border-color: var(--hx-sage);
+}
+
+#syslog {
+	color: var(--hx-ink);
+	background: var(--hx-bg);
+	border: 1px solid var(--hx-line);
+	border-radius: var(--hx-radius-sm);
+	padding: 10px 12px;
+}
+
+.uci-change-list ins,
+.uci-change-legend-label > ins {
+	background-color: #E3EEE9;
+	border-color: var(--hx-sage);
+}
+
+.uci-change-list del,
+.uci-change-legend-label > del {
+	background-color: var(--hx-beige-tint);
+	border-color: var(--hx-tan);
+}
+
+.uci-change-list var,
+.uci-change-legend-label > var {
+	background-color: var(--hx-hover);
+	border-color: #BDBDBD;
+}
+
+/* ------------------------------------------------------------------ */
+/* Gerçek zamanlı grafikler (Status → Realtime Graphs, Channel Analysis) */
+/* LuCI renkleri SVG'de satır içi yazar; !important ile palete çevrilir.  */
+/* Seriler: 1. #497362 · 2. #6D9886 · 3. #8E7651 · diğer #6A6A6A          */
+/* ------------------------------------------------------------------ */
+
+#view div[style*="border:1px solid #000"][style*="background:#fff"] {
+	border: 1px solid var(--hx-line) !important;
+	border-radius: var(--hx-radius);
+	background: var(--hx-panel) !important;
+	overflow: hidden;
+}
+
+/* bootstrap'ın "#view div[style] > svg line[style]" kuralından daha özgül olmalı */
+#view div[style] > svg line[style*="stroke:black"],
+#view div[style] > svg g line[style*="stroke:black"] {
+	stroke: #E6E6E6 !important;
+	stroke-width: 1 !important;
+}
+
+#view div[style] > svg text[style*="fill:#eee"],
+#view div[style] > svg g text[style*="fill:#eee"] {
+	fill: var(--hx-muted) !important;
+	text-shadow: none !important;
+	font-family: var(--font-sans) !important;
+	font-size: 11px !important;
+	font-weight: 500;
+}
+
+polyline:is(#load01, #rx, #udp, #rssi) {
+	fill: #497362 !important;
+	fill-opacity: .22 !important;
+	stroke: #497362 !important;
+	stroke-width: 1.5 !important;
+}
+
+polyline#load05 {
+	fill: #6D9886 !important;
+	fill-opacity: .25 !important;
+	stroke: #6D9886 !important;
+	stroke-width: 1.5 !important;
+}
+
+polyline:is(#load15, #tx, #tcp, #rate) {
+	fill: #AD946E !important;
+	fill-opacity: .3 !important;
+	stroke: #8E7651 !important;
+	stroke-width: 1.5 !important;
+}
+
+polyline:is(#other, #noise) {
+	fill: #6A6A6A !important;
+	fill-opacity: .16 !important;
+	stroke: #6A6A6A !important;
+	stroke-width: 1.5 !important;
+}
+
+/* Tablodaki seri alt çizgileri (1 Minute Load:, Inbound:, UDP: …) */
+#view strong[style*="solid #f00"],
+#view strong[style*="solid blue"] {
+	border-bottom-color: #497362 !important;
+}
+
+#view strong[style*="solid #f60"] {
+	border-bottom-color: #6D9886 !important;
+}
+
+#view strong[style*="solid #fa0"],
+#view strong[style*="solid green"] {
+	border-bottom-color: #8E7651 !important;
+}
+
+#view strong[style*="solid red"] {
+	border-bottom-color: #6A6A6A !important;
+}
+
+/* Kanal analizi: geniş kanal gölgesi (renkler hx21-net.js ile) */
+#view svg .stopblack {
+	stop-color: var(--hx-ink) !important;
+	stop-opacity: .07 !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* Bölge renkleri (arayüz kutuları, port çubukları, bölge rozetleri)     */
+/* lan #C9DDD4 · wan #D9CAB3 · diğer #E8E1D5 · bölgesiz #EFEFEF          */
+/* ------------------------------------------------------------------ */
+
+[style*="--zone-color-rgb"]                     { --zone-color-rgb: 232, 225, 213 !important; }
+[style*="--zone-color-rgb:144, 240, 144"]       { --zone-color-rgb: 201, 221, 212 !important; }
+[style*="--zone-color-rgb:240, 144, 144"]       { --zone-color-rgb: 217, 202, 179 !important; }
+[style*="--zone-color-rgb:238, 238, 238"]       { --zone-color-rgb: 239, 239, 239 !important; }
+
+/* Network → Interfaces: başlık rengi style.backgroundColor ile yazılır */
+.ifacebox-head[style*="background-color: rgb("]           { background-color: #E8E1D5 !important; }
+.ifacebox-head[style*="background-color: rgb(144, 240, 144)"] { background-color: #C9DDD4 !important; }
+.ifacebox-head[style*="background-color: rgb(240, 144, 144)"] { background-color: #D9CAB3 !important; }
+.ifacebox-head[style*="background-color: rgb(238, 238, 238)"] { background-color: #EFEFEF !important; }
+
+.ifacebox .ifacebox-head[style] {
+	color: var(--hx-ink);
+	text-shadow: none;
+}
+
+.ifacebox .ifacebox-head.active {
+	background: var(--hx-sage-fill);
+	color: var(--hx-on-sage);
+}
+
+/* Port durumu: PoE hata metni (LuCI kırmızısı → mürekkep) */
+span[style="color:#d9534f"] {
+	color: var(--hx-ink) !important;
+	font-weight: 600;
+}
+
+/* Ağ ikonları (Lucide, net/ klasöründen) */
+.ifacebadge img,
+.ifacebox img {
+	image-rendering: auto;
+}
+
+/* ------------------------------------------------------------------ */
+/* Narrow screens (mobile.css is loaded for ≤854px devices)            */
+/* ------------------------------------------------------------------ */
+
+@media screen and (max-width: 854px) {
+	header {
+		min-height: 0;
+		padding: 6px 8px !important;
+		flex-wrap: wrap;
+		gap: 6px;
+	}
+
+	header .nav {
+		flex: 1 1 100%;
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		scrollbar-width: none;
+		margin: 0;
+	}
+
+	header .nav::-webkit-scrollbar {
+		display: none;
+	}
+
+	header .nav a {
+		padding: 7px 10px;
+		white-space: nowrap;
+	}
+
+	header .pull-right {
+		flex-direction: row;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		margin: 0 0 0 auto;
+		gap: 4px;
+	}
+
+	header .pull-right .label,
+	header [data-indicator] {
+		padding: 3px 8px;
+		font-size: 11px;
+	}
+
+	.cbi-section-create,
+	.cbi-page-actions {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		gap: 6px;
+	}
+
+	.cbi-section-create {
+		justify-content: flex-start;
+	}
+
+	.cbi-section-create > *,
+	.cbi-page-actions > * {
+		margin: 0 !important;
+		float: none !important;
+	}
+
+	.dropdown-menu {
+		position: fixed;
+		top: auto;
+	}
+
+	#maincontent .cbi-section {
+		padding: 14px 12px 4px;
+	}
+}
